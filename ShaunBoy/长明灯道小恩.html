@@ -33,13 +33,18 @@
   .book{width:100%;max-width:920px;}
 
   /* 顶栏 */
-  header{display:flex;justify-content:space-between;align-items:center;
-    margin-bottom:14px;padding:0 2px;}
+  header{position:sticky;top:0;z-index:2;display:flex;align-items:center;
+    flex-wrap:wrap;gap:4px 12px;margin-bottom:14px;padding:4px 2px;background:var(--paper);}
   header .title{font-family:"Noto Sans SC","PingFang SC",sans-serif;
     font-size:19px;font-weight:900;letter-spacing:4px;color:#1b2126;}
   header .title em{font-style:normal;color:var(--amber);}
   header .count{font-family:"Noto Sans SC","PingFang SC",sans-serif;
     font-size:12px;letter-spacing:2px;color:#8a7c64;}
+  .home-link{display:inline-flex;align-items:center;gap:4px;min-height:44px;padding:0 10px;
+    border:1px solid var(--line);border-radius:2px;background:var(--card);
+    color:var(--slate);font-size:14px;font-weight:700;text-decoration:none;white-space:nowrap;}
+  .home-link:hover{border-color:currentColor;}
+  .home-link:focus-visible{outline:2px solid currentColor;outline-offset:2px;}
 
   /* 书页 */
   .page{display:none;background:var(--card);
@@ -110,7 +115,7 @@
   .dots span.on{background:var(--amber);transform:scaleY(1.5);}
 
   /* 顶栏 · 九盏灯进度 */
-  .hud{display:flex;align-items:center;gap:14px;}
+  .hud{display:flex;align-items:center;gap:14px;margin-left:auto;}
   .lamps{display:flex;gap:4px;align-items:center;}
   .lamps i{display:block;width:6px;height:9px;background:#d5c6a8;border-radius:1px;
     transition:.25s ease;position:relative;}
@@ -159,6 +164,7 @@
 <body>
 <div class="book">
   <header>
+    <a class="home-link" href="../index.html"><span aria-hidden="true">←</span>返回首页</a>
     <span class="title">长明灯道<em>·</em>小恩</span>
     <div class="hud">
       <div class="lamps" id="lamps" title="九盏灯"></div>

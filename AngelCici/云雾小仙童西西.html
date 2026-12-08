@@ -27,9 +27,15 @@
   .book{width:100%;max-width:880px;}
 
   /* 顶栏 */
-  header{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;}
-  header .title{font-size:22px;font-weight:900;color:var(--red);letter-spacing:2px;}
-  header .count{font-size:14px;color:#8a7660;}
+  header{position:sticky;top:0;z-index:2;display:flex;align-items:center;
+    flex-wrap:wrap;gap:4px 12px;margin-bottom:18px;padding:4px 2px;background:var(--paper);}
+  header .title{font-size:clamp(16px,4vw,22px);font-weight:900;color:var(--red);letter-spacing:1px;}
+  header .count{margin-left:auto;font-size:14px;color:#8a7660;}
+  .home-link{display:inline-flex;align-items:center;gap:4px;min-height:44px;padding:0 10px;
+    border:1px solid var(--line);border-radius:999px;background:var(--card);
+    color:var(--red);font-size:14px;font-weight:700;text-decoration:none;white-space:nowrap;}
+  .home-link:hover{border-color:currentColor;}
+  .home-link:focus-visible{outline:2px solid currentColor;outline-offset:2px;}
 
   /* 书页 */
   .page{display:none;background:var(--card);border:1px solid var(--line);
@@ -76,6 +82,7 @@
 <body>
 <div class="book">
   <header>
+    <a class="home-link" href="../index.html"><span aria-hidden="true">←</span>返回首页</a>
     <span class="title">云雾小仙童西西</span>
     <span class="count" id="count">封面</span>
   </header>
