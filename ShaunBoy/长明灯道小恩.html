@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>长明灯道小恩</title>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@400;500;700&family=Noto+Sans+SC:wght@500;700;900&display=swap">
+<style>
+  :root{
+    --paper:#ece2cf;
+    --card:#fbf6ea;
+    --ink:#20262b;
+    --ink2:#4a555c;
+    --slate:#3f5158;
+    --amber:#bf6318;
+    --amber-soft:#f3dcbb;
+    --line:#d8c9ae;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;background:var(--paper);}
+  body{
+    font-family:"Noto Serif SC","Songti SC","STSong",serif;
+    color:var(--ink);
+    min-height:100vh;
+    background:
+      linear-gradient(180deg, rgba(255,255,255,.5) 0%, rgba(255,255,255,0) 30%),
+      radial-gradient(760px 380px at 82% 4%, rgba(191,99,24,.14) 0%, rgba(191,99,24,0) 66%),
+      var(--paper);
+    background-color:var(--paper);
+    display:flex;flex-direction:column;align-items:center;
+    padding:20px 16px 46px;
+  }
+  .book{width:100%;max-width:920px;}
+
+  /* 顶栏 */
+  header{display:flex;justify-content:space-between;align-items:center;
+    margin-bottom:14px;padding:0 2px;}
+  header .title{font-family:"Noto Sans SC","PingFang SC",sans-serif;
+    font-size:19px;font-weight:900;letter-spacing:4px;color:#1b2126;}
+  header .title em{font-style:normal;color:var(--amber);}
+  header .count{font-family:"Noto Sans SC","PingFang SC",sans-serif;
+    font-size:12px;letter-spacing:2px;color:#8a7c64;}
+
+  /* 书页 */
+  .page{display:none;background:var(--card);
+    border:1px solid var(--line);border-radius:2px;
+    box-shadow:0 14px 30px rgba(120,95,55,.16);
+    overflow:hidden;position:relative;animation:fade .35s ease;}
+  .page.active{display:block;}
+  @keyframes fade{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:none;}}
+  .page.active::before{content:"";position:absolute;left:0;top:0;height:3px;width:100%;
+    background:linear-gradient(90deg,var(--amber) 0%,rgba(191,99,24,.4) 30%,rgba(191,99,24,0) 76%);}
+
+  .chapter-tag{display:inline-flex;align-items:center;gap:9px;margin:24px 28px 0;
+    font-family:"Noto Sans SC","PingFang SC",sans-serif;
+    font-size:12.5px;font-weight:700;letter-spacing:3px;color:var(--amber);}
+  .chapter-tag::before{content:"";width:14px;height:14px;background:var(--amber);display:block;}
+  .page h2{margin:12px 28px 0;font-family:"Noto Sans SC","PingFang SC",sans-serif;
+    font-size:25px;font-weight:900;letter-spacing:2px;color:#1b2126;line-height:1.35;}
+  .page .illu{margin:18px 28px 0;border:1px solid var(--line);background:#e6dcc8;line-height:0;}
+  .page .illu img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;}
+  .page .text{padding:18px 28px 28px;}
+  .page .narration{font-size:17.5px;line-height:2.0;color:#2b3237;}
+  .page .narration + .narration{margin-top:10px;}
+
+  .dialogue{margin-top:16px;padding:12px 16px 12px 14px;
+    background:#f0f3f1;border-left:3px solid var(--slate);}
+  .dialogue .line{font-size:15.5px;line-height:1.85;color:#2e373c;}
+  .dialogue .line + .line{margin-top:6px;}
+  .dialogue .who{font-family:"Noto Sans SC","PingFang SC",sans-serif;
+    font-size:13px;font-weight:700;letter-spacing:2px;color:var(--slate);margin-right:10px;}
+
+  .ending{margin-top:18px;padding:16px;text-align:center;
+    background:var(--amber-soft);border-top:1px solid #e8c898;border-bottom:1px solid #e8c898;
+    font-family:"Noto Sans SC","PingFang SC",sans-serif;
+    font-size:16px;font-weight:700;letter-spacing:2px;color:#8d4a12;line-height:1.8;}
+
+  /* 封面 */
+  .cover{display:none;flex-direction:column;justify-content:center;
+    padding:58px 36px 168px;min-height:560px;text-align:left;position:relative;
+    background:
+      radial-gradient(520px 300px at 14% 12%, rgba(191,99,24,.14) 0%, rgba(191,99,24,0) 70%),
+      linear-gradient(165deg,#fdf9ef 0%,#f6eedd 58%,#efe5d0 100%);
+    border:1px solid var(--line);border-radius:2px;
+    box-shadow:0 14px 30px rgba(120,95,55,.18);overflow:hidden;}
+  .cover.active{display:flex;}
+  .cover .deco{font-family:"Noto Sans SC","PingFang SC",sans-serif;
+    font-size:12px;font-weight:700;letter-spacing:7px;color:var(--amber);margin-bottom:20px;}
+  .cover h1{font-family:"Noto Sans SC","PingFang SC",sans-serif;
+    font-size:54px;font-weight:900;letter-spacing:6px;line-height:1.12;color:#161c20;}
+  .cover .sub{font-family:"Noto Sans SC","PingFang SC",sans-serif;
+    font-size:13.5px;font-weight:500;letter-spacing:4px;color:#7d6f57;margin:16px 0 24px;}
+  .cover p{font-size:16.5px;line-height:2.0;color:#4a4436;max-width:470px;}
+  .cover .seal{margin-top:26px;width:56px;height:56px;
+    border:2px solid var(--amber);color:var(--amber);
+    display:flex;align-items:center;justify-content:center;
+    font-family:"Noto Sans SC","PingFang SC",sans-serif;font-weight:900;font-size:17px;}
+  .cover .ridge{position:absolute;left:0;right:0;bottom:0;height:156px;pointer-events:none;}
+
+  /* 控制 */
+  nav.controls{display:flex;justify-content:center;align-items:center;gap:14px;margin-top:22px;}
+  nav.controls button{font-family:"Noto Sans SC","PingFang SC",sans-serif;
+    font-size:14px;font-weight:700;letter-spacing:2px;color:#1b2126;
+    background:#fffdf7;border:1px solid #c9b99c;border-radius:2px;
+    padding:11px 26px;cursor:pointer;transition:.18s;}
+  nav.controls button:hover{background:var(--amber);border-color:var(--amber);color:#fff;}
+  nav.controls button:disabled{opacity:.35;cursor:not-allowed;background:#fffdf7;}
+  .dots{display:flex;gap:6px;justify-content:center;margin-top:16px;flex-wrap:wrap;}
+  .dots span{width:8px;height:8px;background:#cfc0a4;cursor:pointer;transition:.18s;}
+  .dots span.on{background:var(--amber);transform:scaleY(1.5);}
+
+  /* 顶栏 · 九盏灯进度 */
+  .hud{display:flex;align-items:center;gap:14px;}
+  .lamps{display:flex;gap:4px;align-items:center;}
+  .lamps i{display:block;width:6px;height:9px;background:#d5c6a8;border-radius:1px;
+    transition:.25s ease;position:relative;}
+  .lamps i.on{background:var(--amber);box-shadow:0 0 7px rgba(191,99,24,.75);}
+
+  /* 封面题记 */
+  .epigraph{margin-top:26px;padding-left:14px;border-left:3px solid var(--amber);
+    font-family:"Noto Sans SC","PingFang SC",sans-serif;
+    font-size:14px;font-weight:500;line-height:1.95;letter-spacing:.5px;color:#7a4a1d;}
+
+  /* 每页勇气刻度 */
+  .courage{margin-top:16px;display:inline-flex;align-items:center;gap:8px;
+    font-family:"Noto Sans SC","PingFang SC",sans-serif;
+    font-size:12px;font-weight:700;letter-spacing:3px;color:#8d6a3d;}
+  .courage b{display:inline-block;padding:3px 9px;background:var(--amber-soft);
+    color:#8d4a12;letter-spacing:2px;font-weight:700;}
+
+  /* 附录页 */
+  .appendix .lead{font-size:16px;line-height:1.9;color:#4a4436;margin-bottom:6px;}
+  .courage-list{list-style:none;margin:18px 0 4px;counter-reset:c;}
+  .courage-list li{counter-increment:c;position:relative;padding:12px 0 12px 42px;
+    border-top:1px solid #e8ddc7;}
+  .courage-list li::before{content:counter(c,decimal-leading-zero);position:absolute;left:0;top:13px;
+    font-family:"Noto Sans SC","PingFang SC",sans-serif;font-size:12px;font-weight:900;
+    color:var(--amber);letter-spacing:1px;}
+  .courage-list b{display:block;font-family:"Noto Sans SC","PingFang SC",sans-serif;
+    font-size:16px;font-weight:900;letter-spacing:3px;color:#1b2126;margin-bottom:3px;}
+  .courage-list span{font-size:15.5px;line-height:1.85;color:#3a4147;}
+
+  @media (max-width:560px){
+    body{padding:14px 10px 34px;}
+    header .title{font-size:15px;letter-spacing:2px;}
+    .cover{padding:38px 22px 132px;min-height:460px;}
+    .cover h1{font-size:36px;letter-spacing:3px;}
+    .cover p{font-size:15px;line-height:1.9;}
+    .cover .ridge{height:120px;}
+    .chapter-tag{margin:20px 16px 0;font-size:11.5px;letter-spacing:2px;}
+    .page h2{margin:10px 16px 0;font-size:20px;}
+    .page .illu{margin:14px 16px 0;}
+    .page .text{padding:14px 16px 22px;}
+    .page .narration{font-size:16px;line-height:1.95;}
+    nav.controls button{padding:10px 18px;font-size:13px;}
+  }
+</style>
+</head>
+<body>
+<div class="book">
+  <header>
+    <span class="title">长明灯道<em>·</em>小恩</span>
+    <div class="hud">
+      <div class="lamps" id="lamps" title="九盏灯"></div>
+      <span class="count" id="count">封面</span>
+    </div>
+  </header>
+
+  <!-- ===== 封面 ===== -->
+  <section class="page cover active">
+    <div class="deco">国 风 童 话 · 一 夜 七 关</div>
+    <h1>长明灯道<br>小恩</h1>
+    <div class="sub">九 盏 灯 · 九 段 路 · 七 种 勇 气</div>
+    <p>灯亮着，石阶才长在山脊上；灯一灭，那一段就退回石头里。这一夜，风、黑、雨、冷，还有「回家吧」的念头，一样一样地来。天亮之前，有一家人要抱着孩子，从这条路上走过去。</p>
+    <div class="epigraph">「男子汉不是从来不害怕，也不是力气最大。<br>是答应了要守的那盏灯，风再大，也站在灯前面。」</div>
+    <div class="seal">小恩</div>
+    <svg class="ridge" viewBox="0 0 900 190" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0,190 L0,120 L120,60 L210,104 L300,44 L420,116 L520,70 L640,128 L740,84 L900,150 L900,190 Z" fill="#d9cbb2"/>
+      <path d="M0,190 L0,152 L150,120 L280,150 L400,118 L540,156 L680,124 L820,158 L900,140 L900,190 Z" fill="#c6b697"/>
+      <circle cx="300" cy="44" r="3" fill="#e79a3c"/>
+      <circle cx="640" cy="128" r="2.6" fill="#e79a3c"/>
+      <circle cx="820" cy="158" r="2.4" fill="#e79a3c"/>
+    </svg>
+  </section>
+
+  <!-- ===== 第 1 页 ===== -->
+  <section class="page">
+    <span class="chapter-tag">第一章 · 爷爷下山的那晚</span>
+    <h2>交到我手里的灯</h2>
+    <div class="illu"><img src="shots/E01.S01.png" alt="爷爷把铜灯交到小恩手里"></div>
+    <div class="text">
+      <p class="narration">铁脊山的山脊上，有一条弯弯的长明灯道。九盏铜灯，管着九段路：灯亮着，石阶才长在山脊上；灯一灭，那一段就退回石头里，谁也过不去。</p>
+      <p class="narration">这天傍晚，爷爷把一盏小铜灯放到小恩手里。山那边有个孩子病了，天亮前，那家人要抱着他翻过这座山。</p>
+      <div class="dialogue">
+        <p class="line"><span class="who">爷爷</span>他们的脚，得踩着亮的地方走。火种怕风，风大的时候，你要站在灯前面。</p>
+        <p class="line"><span class="who">小恩</span>我能行。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 第 2 页 ===== -->
+  <section class="page">
+    <span class="chapter-tag">第一章 · 爷爷下山的那晚</span>
+    <h2>九盏灯，九颗小星星</h2>
+    <div class="illu"><img src="shots/E01.S02.png" alt="小恩站在路口望九盏灯亮起"></div>
+    <div class="text">
+      <p class="narration">天黑透了。小恩站在路口，抬起头，看着九盏灯一盏接一盏亮起来，像九颗钉在天边的小星星。</p>
+      <p class="narration">风，来了。</p>
+    </div>
+  </section>
+
+  <!-- ===== 第 3 页 ===== -->
+  <section class="page">
+    <span class="chapter-tag">第二章 · 第一盏灯和小羊羔</span>
+    <h2>退进石头里的路</h2>
+    <div class="illu"><img src="shots/E02.S01.png" alt="小恩蹲下，看见石阶正在退进山岩"></div>
+    <div class="text">
+      <p class="narration">风一大片压过来，第一盏灯灭了。小恩跑过去蹲下，看见脚下那段石阶正在变淡，一块一块退进山岩里。他伸手一摸，只摸到凉凉的粗石头。</p>
+      <p class="narration">他把灯抱在怀里捂着，一点一点把火苗吹旺，再放回灯座。石阶一层一层，又长回来了。</p>
+    </div>
+  </section>
+
+  <!-- ===== 第 4 页 ===== -->
+  <section class="page">
+    <span class="chapter-tag">第二章 · 第一盏灯和小羊羔</span>
+    <h2>用衣裳围成的挡风圈</h2>
+    <div class="illu"><img src="shots/E02.S02.png" alt="小恩用衣裳围成挡风圈护住灯，小羊羔探出头"></div>
+    <div class="text">
+      <p class="narration">石头后面有细细的哭声。是一只和羊群走散的小羊羔，怕黑，缩成一团。小恩脱下厚衣裳，两只袖子一扎，围成一个小小的圈，把灯罩在里面。风撞上去，只吹得衣裳鼓一鼓。</p>
+      <div class="dialogue">
+        <p class="line"><span class="who">小恩</span>别怕，跟我走。这路，得有人守着。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 第 5 页 ===== -->
+  <section class="page">
+    <span class="chapter-tag">第三章 · 半山腰的落石</span>
+    <h2>推不动的大石头</h2>
+    <div class="illu"><img src="shots/E03.S01.png" alt="小恩双手撑在大石头上用力推"></div>
+    <div class="text">
+      <p class="narration">半山腰的大石头滚下来，横在路中间。推不动，两边都是陡坡，绕不过去。</p>
+      <p class="narration">他心里一紧：山下面那家人抱着孩子，怎么过？</p>
+    </div>
+  </section>
+
+  <!-- ===== 第 6 页 ===== -->
+  <section class="page">
+    <span class="chapter-tag">第三章 · 半山腰的落石</span>
+    <h2>石头怕的是想办法的人</h2>
+    <div class="illu"><img src="shots/E03.S02.png" alt="石头滚进沟里，小恩摊开手掌看伤口"></div>
+    <div class="text">
+      <p class="narration">他不硬来。找一根树枝当撬杆，往石缝里塞小石头当支点，压一次，石头翻半个身，再压一次，滚进了沟里。</p>
+      <p class="narration">掌心磨破了，渗出血珠。他把手在裤子上蹭了蹭，没吭声。</p>
+      <div class="dialogue">
+        <p class="line"><span class="who">小恩</span>石头怕的是想办法的人。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 第 7 页 ===== -->
+  <section class="page">
+    <span class="chapter-tag">第四章 · 往下走的三步</span>
+    <h2>雨落下来了</h2>
+    <div class="illu"><img src="shots/E04.S01.png" alt="小恩伏在灯座上，用后背挡住雨点"></div>
+    <div class="text">
+      <p class="narration">雨说下就下。他把整个身子伏在灯座上，用后背挡住雨点。衣裳湿透了，贴在身上像一层冰。</p>
+    </div>
+  </section>
+
+  <!-- ===== 第 8 页 ===== -->
+  <section class="page">
+    <span class="chapter-tag">第四章 · 往下走的三步</span>
+    <h2>他真的往下走了三步</h2>
+    <div class="illu"><img src="shots/E04.S02.png" alt="小恩蹲在湿石阶上，小羊羔把头搁在他膝盖上"></div>
+    <div class="text">
+      <p class="narration">走到一半，他撑不住了。心里有个声音轻轻说：「回家吧，你还是个小孩呢。」他真的往下走了三步，扶住墙，蹲了下来。</p>
+      <p class="narration">小羊羔走过来，把湿乎乎的脑袋搁在他膝盖上。他摸了摸它的耳朵，摸到一手凉。</p>
+      <p class="narration">然后他站起来，转过身，一步一步走回灯前面。</p>
+    </div>
+  </section>
+
+  <!-- ===== 第 9 页 ===== -->
+  <section class="page">
+    <span class="chapter-tag">第五章 · 分出去的火</span>
+    <h2>分出去的一半火</h2>
+    <div class="illu"><img src="shots/E05.S01.png" alt="小恩把自己的灯凑到灯座边分火"></div>
+    <div class="text">
+      <p class="narration">第六盏灯的灯芯被打湿了，点不着。他把自己灯里的火凑过去，分了一半过去——灯亮了，他手里只剩黄豆大的一点。</p>
+    </div>
+  </section>
+
+  <!-- ===== 第 10 页 ===== -->
+  <section class="page">
+    <span class="chapter-tag">第五章 · 分出去的火</span>
+    <h2>手里空了</h2>
+    <div class="illu"><img src="shots/E05.S02.png" alt="小恩站在两盏灭掉的灯之间，腰上挂着空灯"></div>
+    <div class="text">
+      <p class="narration">再往前，是三段黑的。他一盏一盏点过去。点到第八盏，铜灯里的火抖了抖，灭了。</p>
+      <p class="narration">他手里什么都没有了。可路还得亮着。他把空灯挂在腰上，继续往上走。</p>
+    </div>
+  </section>
+
+  <!-- ===== 第 11 页 ===== -->
+  <section class="page">
+    <span class="chapter-tag">第六章 · 山口上的风</span>
+    <h2>站在灯前面</h2>
+    <div class="illu"><img src="shots/E06.S01.png" alt="小恩背对风口，站在山口灯前"></div>
+    <div class="text">
+      <p class="narration">最后一盏灯在山口，风最野。他没有火可以点了，就脱下最后一件薄衣裹住灯座，背对着风，把整个身子挡在灯前面。</p>
+    </div>
+  </section>
+
+  <!-- ===== 第 12 页 ===== -->
+  <section class="page">
+    <span class="chapter-tag">第六章 · 山口上的风</span>
+    <h2>石头暖了</h2>
+    <div class="illu"><img src="shots/E06.S02.png" alt="石狮子走下来，用宽背替小恩挡风"></div>
+    <div class="text">
+      <p class="narration">他往山下看了一眼：山道拐角亮着三两点火把，一晃，一晃，慢慢往上挪。他们来了，正踩着他的灯往上走。</p>
+      <p class="narration">眼泪掉下来，他没有走开。他对着山口那尊蹲了三百年的石狮子说：「我答应了爷爷，山下面有人要走这条路。」</p>
+      <p class="narration">石头暖了。石狮子走下来，把宽宽的后背对着风口，替他挡住了风。</p>
+    </div>
+  </section>
+
+  <!-- ===== 第 13 页 ===== -->
+  <section class="page">
+    <span class="chapter-tag">第七章 · 天亮时的灯火</span>
+    <h2>灯下的一点头</h2>
+    <div class="illu"><img src="shots/E07.S01.png" alt="阿禾他爹抱着孩子从灯下走过，朝小恩点头"></div>
+    <div class="text">
+      <p class="narration">天快亮的时候，那人抱着孩子从灯下走过。孩子睡着了，额头上的汗已经干了。他在灯下停了一下，朝小恩点了一下头。</p>
+      <p class="narration">小恩也点了一下头。什么都没说，都懂了。</p>
+    </div>
+  </section>
+
+  <!-- ===== 第 14 页 ===== -->
+  <section class="page">
+    <span class="chapter-tag">第七章 · 天亮时的灯火</span>
+    <h2>天亮时的灯火</h2>
+    <div class="illu"><img src="shots/E07.S02.png" alt="天亮，小恩和爷爷沿着灯道下山"></div>
+    <div class="text">
+      <p class="narration">爷爷赶回来，递给他一碗热汤，替他系紧手上的布条：「他们过去了。踩着你的灯过去的。」</p>
+      <p class="narration">太阳升起来，把石板路照得暖黄。小恩走在前面，影子拉得很长。</p>
+      <div class="dialogue">
+        <p class="line"><span class="who">爷爷</span>男子汉不是从来不害怕，也不是力气最大。是答应了要守的那盏灯，风再大，也站在灯前面。</p>
+      </div>
+      <div class="ending">九盏灯还亮着。白天里，也是这样。</div>
+    </div>
+  </section>
+
+  <!-- ===== 附录：勇气清单 ===== -->
+  <section class="page">
+    <span class="chapter-tag">附录 · 给小读者</span>
+    <h2>这一夜，他守住了七种勇气</h2>
+    <div class="text appendix">
+      <p class="lead">勇气不是一种，是七种。读完可以和孩子一起翻回去，看看每一种在哪一页。</p>
+      <ol class="courage-list">
+        <li><b>承诺</b><span>接过灯，说一句「我能行」。话一出口，就得算数。</span></li>
+        <li><b>守</b><span>灯灭了，路真的退进石头里。他怕，可还是把灯点回去了。</span></li>
+        <li><b>智</b><span>石头推不动就不硬扛。力气不够的时候，用脑子。</span></li>
+        <li><b>退</b><span>他冷到往下走了三步。勇气不是没想过跑，是跑了又走回来。</span></li>
+        <li><b>舍</b><span>把最后半簇火分给别人，自己手里空了。</span></li>
+        <li><b>撑</b><span>没有火了，只剩一副身体，他就站在灯前面挡风。</span></li>
+        <li><b>成</b><span>天亮，一家人踩着他的灯过去了。他一句话没说。</span></li>
+      </ol>
+      <div class="ending">九盏灯全亮了。这一次，是你自己点亮的。</div>
+    </div>
+  </section>
+
+  <nav class="controls">
+    <button id="prev">上 一 页</button>
+    <button id="next">下 一 页</button>
+  </nav>
+  <div class="dots" id="dots"></div>
+</div>
+
+<script>
+  var pages = [].slice.call(document.querySelectorAll('.page'));
+  var count = document.getElementById('count');
+  var dots = document.getElementById('dots');
+  var cur = 0;
+
+  pages.forEach(function (_, i) {
+    var d = document.createElement('span');
+    d.addEventListener('click', function () { show(i); });
+    dots.appendChild(d);
+  });
+  var dotEls = [].slice.call(dots.children);
+
+  function label(i) {
+    return i === 0 ? '封面' : '第 ' + i + ' 页 / ' + (pages.length - 1);
+  }
+
+  var COURAGE = ['', '承诺', '承诺', '守', '守', '智', '智', '退', '退', '舍', '舍', '撑', '撑', '成', '成', ''];
+  var lamps = document.getElementById('lamps');
+  for (var n = 0; n < 9; n++) lamps.appendChild(document.createElement('i'));
+  var lampEls = [].slice.call(lamps.children);
+
+  function stampCourage(i) {
+    pages.forEach(function (p, k) {
+      var old = p.querySelector('.courage');
+      if (old) old.parentNode.removeChild(old);
+      if (k === 0 || k === i || !COURAGE[k]) return;
+    });
+    var p = pages[i];
+    if (!COURAGE[i]) return;
+    var box = p.querySelector('.text');
+    if (!box) return;
+    var el = document.createElement('div');
+    el.className = 'courage';
+    el.innerHTML = '本页勇气 · <b>' + COURAGE[i] + '</b>';
+    box.appendChild(el);
+  }
+
+  function show(i) {
+    cur = Math.max(0, Math.min(pages.length - 1, i));
+    pages.forEach(function (p, k) { p.classList.toggle('active', k === cur); });
+    dotEls.forEach(function (d, k) { d.classList.toggle('on', k === cur); });
+    count.textContent = label(cur);
+    var lit = Math.round(cur / (pages.length - 1) * 9);
+    lampEls.forEach(function (l, k) { l.classList.toggle('on', k < lit || cur === pages.length - 1); });
+    stampCourage(cur);
+    document.getElementById('prev').disabled = cur === 0;
+    document.getElementById('next').disabled = cur === pages.length - 1;
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  document.getElementById('prev').addEventListener('click', function () { show(cur - 1); });
+  document.getElementById('next').addEventListener('click', function () { show(cur + 1); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowLeft') show(cur - 1);
+    if (e.key === 'ArrowRight') show(cur + 1);
+  });
+
+  var touchX = null;
+  document.addEventListener('touchstart', function (e) { touchX = e.changedTouches[0].clientX; }, { passive: true });
+  document.addEventListener('touchend', function (e) {
+    if (touchX === null) return;
+    var dx = e.changedTouches[0].clientX - touchX;
+    if (Math.abs(dx) > 50) { dx < 0 ? show(cur + 1) : show(cur - 1); }
+    touchX = null;
+  }, { passive: true });
+
+  show(0);
+</script>
+</body>
+</html>
