@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>云雾小仙童西西</title>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@400;600;700;900&display=swap">
+<style>
+  :root{
+    --paper:#f7f1e6;
+    --card:#fffdf8;
+    --ink:#4a3b2f;
+    --red:#b23a2e;
+    --yellow:#e8b64c;
+    --leaf:#7d9b6a;
+    --line:#e6d9c3;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{
+    font-family:"Noto Serif SC","Songti SC","STSong",serif;
+    background:var(--paper);
+    color:var(--ink);
+    min-height:100vh;
+    display:flex;flex-direction:column;align-items:center;
+    padding:24px 16px 48px;
+  }
+  .book{width:100%;max-width:880px;}
+
+  /* 顶栏 */
+  header{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;}
+  header .title{font-size:22px;font-weight:900;color:var(--red);letter-spacing:2px;}
+  header .count{font-size:14px;color:#8a7660;}
+
+  /* 书页 */
+  .page{display:none;background:var(--card);border:1px solid var(--line);
+    border-radius:18px;box-shadow:0 10px 30px rgba(120,90,50,.12);
+    overflow:hidden;animation:fade .35s ease;}
+  .page.active{display:block;}
+  @keyframes fade{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:none;}}
+
+  .chapter-tag{display:inline-block;margin:22px 26px 0;padding:5px 14px;
+    background:#fbeed6;color:var(--red);border-radius:999px;font-size:14px;font-weight:600;}
+  .page h2{margin:12px 26px 4px;font-size:20px;font-weight:700;}
+  .page .illu{margin:16px 26px 0;border-radius:12px;overflow:hidden;border:1px solid var(--line);}
+  .page .illu img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;}
+  .page .text{padding:18px 26px 24px;}
+  .page .narration{font-size:17.5px;line-height:1.95;}
+  .dialogue{margin-top:14px;padding:12px 16px;background:#f3f7ee;border-left:3px solid var(--leaf);border-radius:10px;}
+  .dialogue .line{font-size:15.5px;line-height:1.8;}
+  .dialogue .who{color:var(--leaf);font-weight:600;margin-right:6px;}
+  .ending{margin-top:16px;padding:14px 18px;background:#fbeed6;border-radius:12px;
+    font-size:16.5px;line-height:1.9;color:var(--red);font-weight:600;text-align:center;}
+
+  /* 封面 */
+  .cover{display:none;flex-direction:column;align-items:center;justify-content:center;
+    text-align:center;padding:70px 30px;background:var(--card);border:1px solid var(--line);
+    border-radius:18px;box-shadow:0 10px 30px rgba(120,90,50,.12);min-height:520px;}
+  .cover.active{display:flex;}
+  .cover .deco{font-size:15px;letter-spacing:6px;color:var(--yellow);margin-bottom:18px;}
+  .cover h1{font-size:40px;font-weight:900;color:var(--red);letter-spacing:4px;margin-bottom:16px;}
+  .cover p{font-size:17px;line-height:2;color:#6b5847;max-width:420px;}
+  .cover .seal{margin-top:30px;width:56px;height:56px;border:2px solid var(--red);color:var(--red);
+    border-radius:12px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:18px;}
+
+  /* 翻页控制 */
+  nav.controls{display:flex;justify-content:center;align-items:center;gap:18px;margin-top:22px;}
+  nav.controls button{font-family:inherit;font-size:16px;color:var(--ink);background:var(--card);
+    border:1px solid var(--line);border-radius:999px;padding:10px 22px;cursor:pointer;transition:.2s;}
+  nav.controls button:hover{background:var(--yellow);border-color:var(--yellow);color:#fff;}
+  nav.controls button:disabled{opacity:.35;cursor:not-allowed;}
+  .dots{display:flex;gap:8px;justify-content:center;margin-top:16px;flex-wrap:wrap;}
+  .dots span{width:9px;height:9px;border-radius:50%;background:var(--line);cursor:pointer;}
+  .dots span.on{background:var(--red);}
+</style>
+</head>
+<body>
+<div class="book">
+  <header>
+    <span class="title">云雾小仙童西西</span>
+    <span class="count" id="count">封面</span>
+  </header>
+
+  <!-- ===== 封面 ===== -->
+  <section class="page cover active" data-i="0">
+    <div class="deco">国 风 童 话 绘 本</div>
+    <h1>云雾小仙童西西</h1>
+    <p>起雾的清晨，小西西挎着竹篮走进山林。她一路遇见发抖的青鸟、挨饿的松鼠、擦伤耳朵的玉兔，还有缩在云崖边的小麒麟——勇敢，就是心里装着别人，愿意蹲下来牵一牵别人的手。</p>
+    <div class="seal">西西</div>
+  </section>
+
+  <!-- ===== 第 1 页 ===== -->
+  <section class="page" data-i="1">
+    <span class="chapter-tag">第一章 · 起雾的清晨</span>
+    <h2>第一盏松明灯</h2>
+    <div class="illu"><img src="shots/E01.S01.png" alt="山神爷爷把松明灯交给西西"></div>
+    <div class="text">
+      <p class="narration">这天清晨，山里起了好大的雾。山神爷爷把一盏暖暖的小松明灯交到西西手里，说雾只认得心里装着别人的孩子。西西点点头，把小竹篮挎好，准备上山去。</p>
+      <div class="dialogue"><p class="line"><span class="who">山神爷爷</span>这山里的雾，只让心里装着别人的孩子看得穿。</p></div>
+    </div>
+  </section>
+
+  <!-- ===== 第 2 页 ===== -->
+  <section class="page" data-i="2">
+    <span class="chapter-tag">第一章 · 起雾的清晨</span>
+    <h2>走进大雾里</h2>
+    <div class="illu"><img src="shots/E01.S02.png" alt="西西走上雾中石阶"></div>
+    <div class="text">
+      <p class="narration">西西踮起脚，转身走进白茫茫的雾里。石阶弯弯曲曲，远山都藏进了云后面。她回头望了望家门，又抬起头，一步步往上走。</p>
+    </div>
+  </section>
+
+  <!-- ===== 第 3 页 ===== -->
+  <section class="page" data-i="3">
+    <span class="chapter-tag">第二章 · 竹梢上的青鸟嘀嘀</span>
+    <h2>发抖的青鸟</h2>
+    <div class="illu"><img src="shots/E02.S01.png" alt="西西仰头看竹梢上的青鸟"></div>
+    <div class="text">
+      <p class="narration">翠竹轻轻一晃，竹梢上蹲着一只青鸟，翅膀被雾打湿，缩成一团发抖。西西站到大石头上，仰起头，轻轻唱起妈妈教过的山歌。</p>
+      <div class="dialogue"><p class="line"><span class="who">西西</span>你找不到回家的路了吗？</p></div>
+    </div>
+  </section>
+
+  <!-- ===== 第 4 页 ===== -->
+  <section class="page" data-i="4">
+    <span class="chapter-tag">第二章 · 竹梢上的青鸟嘀嘀</span>
+    <h2>发光的花瓣</h2>
+    <div class="illu"><img src="shots/E02.S02.png" alt="青鸟把发光花瓣放进竹篮"></div>
+    <div class="text">
+      <p class="narration">歌声绕过竹林，青鸟竖起耳朵，终于听见了同伴的回应。它飞下来，围着西西转了一圈，叼来一片发光的花瓣，放进她的小竹篮。花瓣暖乎乎的，雾气悄悄让开了一条小路。</p>
+    </div>
+  </section>
+
+  <!-- ===== 第 5 页 ===== -->
+  <section class="page" data-i="5">
+    <span class="chapter-tag">第三章 · 石缝里的松鼠蓬蓬</span>
+    <h2>石缝里的小松鼠</h2>
+    <div class="illu"><img src="shots/E03.S01.png" alt="西西把桂花糕推给松鼠"></div>
+    <div class="text">
+      <p class="narration">山路拐个弯，石缝里传来窸窸窣窣的声音。一只小松鼠抱着肚子，怯生生地缩在两块石头中间。西西蹲下身子，把桂花糕掰成小小一块，轻轻推到它面前。</p>
+      <div class="dialogue"><p class="line"><span class="who">西西</span>你饿了吗？吃一点吧。</p></div>
+    </div>
+  </section>
+
+  <!-- ===== 第 6 页 ===== -->
+  <section class="page" data-i="6">
+    <span class="chapter-tag">第三章 · 石缝里的松鼠蓬蓬</span>
+    <h2>松果引路</h2>
+    <div class="illu"><img src="shots/E03.S02.png" alt="松鼠抱松果领路"></div>
+    <div class="text">
+      <p class="narration">吃饱了，小松鼠蹦到西西脚边，指指藤蔓后面的小道。它抱着圆溜溜的松果走在前面，大尾巴翘得高高的，领她走上又快又稳的近路。</p>
+      <div class="dialogue"><p class="line"><span class="who">松鼠蓬蓬</span>路上用得上呢。</p></div>
+    </div>
+  </section>
+
+  <!-- ===== 第 7 页 ===== -->
+  <section class="page" data-i="7">
+    <span class="chapter-tag">第四章 · 石阶上的玉兔团团</span>
+    <h2>系在耳边的手绢结</h2>
+    <div class="illu"><img src="shots/E04.S01.png" alt="西西给玉兔系手绢结"></div>
+    <div class="text">
+      <p class="narration">石阶越来越陡。一只雪白的兔子坐在台阶上，耳朵擦破了一点皮。西西掏出手绢，蘸了山泉水，替它轻轻擦干净，又把衣角叠成小结，系在它耳边。</p>
+      <div class="dialogue"><p class="line"><span class="who">西西</span>不疼啦，我扶你慢慢走。</p></div>
+    </div>
+  </section>
+
+  <!-- ===== 第 8 页 ===== -->
+  <section class="page" data-i="8">
+    <span class="chapter-tag">第四章 · 石阶上的玉兔团团</span>
+    <h2>一起爬上陡石阶</h2>
+    <div class="illu"><img src="shots/E04.S02.png" alt="玉兔陪西西上石阶"></div>
+    <div class="text">
+      <p class="narration">玉兔团团站起来，一蹦一跳陪在西西身边。她扶着石阶，一步一步往上走，最陡的一段路，有小兔子陪着，就不那么难了。</p>
+    </div>
+  </section>
+
+  <!-- ===== 第 9 页 ===== -->
+  <section class="page" data-i="9">
+    <span class="chapter-tag">第五章 · 云崖铃铛与回家的星光</span>
+    <h2>挂回枝头的铃铛</h2>
+    <div class="illu"><img src="shots/E05.S01.png" alt="西西抱小麒麟挂回铃铛"></div>
+    <div class="text">
+      <p class="narration">云崖边，小麒麟豆豆缩在老松旁发抖。西西抱着它，踮起脚，把云雾铃铛重新挂回最高的枝头。</p>
+      <div class="dialogue"><p class="line"><span class="who">西西</span>别怕，我牵你走。</p></div>
+    </div>
+  </section>
+
+  <!-- ===== 第 10 页 ===== -->
+  <section class="page" data-i="10">
+    <span class="chapter-tag">第五章 · 云崖铃铛与回家的星光</span>
+    <h2>一路送我回家</h2>
+    <div class="illu"><img src="shots/E05.S02.png" alt="众灵物护送西西回家"></div>
+    <div class="text">
+      <p class="narration">叮——铃铛轻轻一响，大雾一层层散开了。青鸟飞回来了，松鼠捧着松果招手，玉兔一蹦一跳跟在身后，小麒麟送来亮晶晶的鹿角珠。山神爷爷站在门口，目送这一队小小的朋友，陪西西回到家。</p>
+      <div class="ending">原来勇敢不是不害怕。害怕的时候，还愿意蹲下来牵一牵别人的手，就是小仙童啦。</div>
+    </div>
+  </section>
+
+  <nav class="controls">
+    <button id="prev">上一页</button>
+    <button id="next">下一页</button>
+  </nav>
+  <div class="dots" id="dots"></div>
+</div>
+
+<script>
+  const pages=[...document.querySelectorAll('.page')];
+  const count=document.getElementById('count');
+  const dots=document.getElementById('dots');
+  let cur=0;
+  const labels=['封面',...pages.slice(1).map((_,i)=>'第 '+(i+1)+' 页 / 10')];
+  pages.forEach((_,i)=>{
+    const d=document.createElement('span');
+    d.addEventListener('click',()=>show(i));
+    dots.appendChild(d);
+  });
+  const dotEls=[...dots.children];
+  function show(i){
+    cur=Math.max(0,Math.min(pages.length-1,i));
+    pages.forEach((p,k)=>p.classList.toggle('active',k===cur));
+    dotEls.forEach((d,k)=>d.classList.toggle('on',k===cur));
+    count.textContent=labels[cur];
+    document.getElementById('prev').disabled=cur===0;
+    document.getElementById('next').disabled=cur===pages.length-1;
+  }
+  document.getElementById('prev').addEventListener('click',()=>show(cur-1));
+  document.getElementById('next').addEventListener('click',()=>show(cur+1));
+  document.addEventListener('keydown',e=>{
+    if(e.key==='ArrowLeft')show(cur-1);
+    if(e.key==='ArrowRight')show(cur+1);
+  });
+  show(0);
+</script>
+</body>
+</html>
